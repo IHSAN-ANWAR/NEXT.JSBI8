@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BI8 Order App
 
-## Getting Started
+A Next.js (App Router) project using React 19 and Tailwind v4. Includes Jest + Testing Library for unit tests.
 
-First, run the development server:
+## Quick Start
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Install dependencies**
+  ```bash
+  npm install
+  ```
+
+- **Run dev server**
+  ```bash
+  npm run dev
+  # http://localhost:3000
+  ```
+
+- **Run tests**
+  ```bash
+  npm test
+  # Watch mode
+  npm run test:watch
+  # Coverage
+  npm run test:coverage
+  ```
+
+## Scripts
+
+- **dev**: Start Next.js in dev mode with Turbopack.
+- **build**: Build the app with Turbopack.
+- **start**: Start the production build.
+- **lint**: Run ESLint.
+- **test**: Run Jest.
+- **test:watch**: Run Jest in watch mode.
+- **test:coverage**: Run Jest with coverage.
+
+## Testing Setup
+
+- Config: `jest.config.js` using `next/jest` with `jsdom` environment.
+- Setup file: `setupTests.js` adding `@testing-library/jest-dom` matchers.
+- Example test: `__tests__/Header.test.jsx` for `app/Header.js`.
+
+### Example: Header test
+
+```jsx
+// __tests__/Header.test.jsx
+import { render, screen } from '@testing-library/react';
+import Header from '../app/Header';
+
+test('shows logo', () => {
+  render(<Header />);
+  expect(screen.getByText('Bi8')).toBeInTheDocument();
+});
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How to Implement a Single Functionality (Step-by-step)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+The following steps describe how to add a small feature and its test. As an example, we’ll add a new nav link to the header and ensure it appears in the UI.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Update component** (`app/Header.js`)
+   - Add a new link (e.g., `Pricing`) inside the desktop and mobile menus.
 
-## Learn More
+2. **Add a test** (`__tests__/Header.test.jsx`)
+   - Assert the new link renders:
+   ```jsx
+   import { render, screen } from '@testing-library/react';
+   import Header from '../app/Header';
+   jest.mock('../app/LoginModal', () => () => null);
+   jest.mock('../app/SupportModal', () => () => null);
+   jest.mock('../app/OrderModal', () => () => null);
 
-To learn more about Next.js, take a look at the following resources:
+   test('renders Pricing link', () => {
+     render(<Header />);
+     expect(screen.getAllByText('Pricing')[0]).toBeInTheDocument();
+   });
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Run tests**
+   ```bash
+   npm test
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Refactor or fix**
+   - If tests fail, update the component or test until green.
 
-## Deploy on Vercel
+## Project Structure (relevant parts)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `app/` — Next.js App Router pages/components.
+- `app/Header.js` — Site header with navigation and modals.
+- `__tests__/` — Unit tests (Jest + Testing Library).
+- `jest.config.js` — Jest configuration via `next/jest`.
+- `setupTests.js` — Jest setup for DOM matchers.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- Portal or modal-heavy components are mocked in tests to keep them fast and stable.
+- If you add path aliases in `jsconfig.json`/`tsconfig.json`, update `moduleNameMapper` in `jest.config.js` accordingly.
