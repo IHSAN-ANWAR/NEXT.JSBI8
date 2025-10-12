@@ -15,7 +15,7 @@ const LostSection = () => {
       <div className="relative container mx-auto px-6 lg:px-20 grid md:grid-cols-2 gap-12 items-center text-white py-16">
         {/* Image Side (left) */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -500 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -30,7 +30,7 @@ const LostSection = () => {
 
         {/* Form Side (right) */}
         <motion.div
-          initial={{ opacity: 0, x: 50 }}
+          initial={{ opacity: 0, x: 500 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1 }}
           viewport={{ once: true, amount: 0.3 }}

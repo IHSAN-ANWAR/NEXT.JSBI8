@@ -9,7 +9,7 @@ export default function ReserveTable() {
         
         {/* Left Side - Heading & Text */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -300 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -30,7 +30,7 @@ export default function ReserveTable() {
 
         {/* Right Side - Reservation Form */}
         <motion.div
-          initial={{ opacity: 0, x: 50 }}
+          initial={{ opacity: 0, x: 200 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1 }}
           viewport={{ once: true, amount: 0.3 }}
